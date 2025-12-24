@@ -1,0 +1,97 @@
+
+COMP6231 — Audio CDN & Streaming Service
+========================================
+
+Overview
+--------
+This project contains a small audio CDN / streaming application used for the COMP6231 course. It includes:
+- a Python backend with APIs and tests
+- a Vue.js frontend
+- Docker Compose and Kubernetes manifests for deployment
+
+Repository layout
+-----------------
+- Project/: root of this project (this README)
+  - backend/: Python backend, tests, and helper scripts
+	 - see [backend/README_CDN_AUDIO.md](backend/README_CDN_AUDIO.md) for audio setup
+	 - see [backend/README_REDIS.md](backend/README_REDIS.md) for Redis setup
+  - frontend/: Vue.js single-page app and build config
+	 - more details in [frontend/README.md](frontend/README.md)
+  - k8s/: Kubernetes manifests for backend and frontend
+  - docker-compose.yml: local development / integration compose file
+
+Prerequisites
+-------------
+- Docker & Docker Compose (recommended for full-stack local run)
+- Python 3.x and pip (for running backend locally)
+- Node.js and npm/yarn (for running the frontend locally)
+
+Quick start (full stack with Docker Compose)
+-------------------------------------------
+1. From the project root run:
+
+	docker-compose up --build
+
+2. The backend and frontend services will start according to the compose file. Check service logs with `docker-compose logs -f`.
+
+Backend — local development & tests
+----------------------------------
+1. Enter the backend folder:
+
+	cd backend
+
+2. (Optional) Create and activate a Python virtual environment, then install dependencies:
+
+	python3 -m venv .venv
+	source .venv/bin/activate
+	pip install -r requirements.txt
+
+3. Run tests:
+
+	./run_tests.sh
+
+	or
+
+	pytest -q
+
+4. See backend documentation for audio and Redis specifics:
+
+	- [backend/README_CDN_AUDIO.md](backend/README_CDN_AUDIO.md)
+	- [backend/README_REDIS.md](backend/README_REDIS.md)
+
+Frontend — local development
+----------------------------
+1. Enter the frontend folder:
+
+	cd frontend
+
+2. Install dependencies and run the dev server:
+
+	npm install
+	npm run serve
+
+3. For build / production assets use:
+
+	npm run build
+
+Kubernetes manifests
+--------------------
+Kubernetes manifests for simple deployments are in `k8s/`. See the YAML files there to adapt to your cluster.
+
+Testing and CI
+--------------
+- Backend tests live under `backend/tests/` and can be run with `pytest` or the included `run_tests.sh` script.
+
+Helpful files
+-------------
+- [docker-compose.yml](docker-compose.yml) — compose configuration for local full-stack
+- [backend/README_CDN_AUDIO.md](backend/README_CDN_AUDIO.md) — audio setup notes
+- [backend/README_REDIS.md](backend/README_REDIS.md) — Redis usage and config
+- [frontend/README.md](frontend/README.md) — frontend-specific instructions
+
+Contributing
+------------
+@jamienkp
+@SambhavAggarwal01
+@MDZayed2001
+
